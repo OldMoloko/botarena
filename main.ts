@@ -1,0 +1,14 @@
+import { cpSync, mkdirSync, writeFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { buildDossier, type DossierCaps } from './vendor/makefun-game.ts';
+const here=fileURLToPath(new URL('.',import.meta.url));
+const out=process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+const shots=join(here,'screenshots');
+if(readdirSync(shots).filter(n=>/\.(png|jpe?g)$/i.test(n)).length!==4)throw Error('Four genuine UI screenshots are required');
+mkdirSync(out,{recursive:true});
+cpSync(join(here,'game'),join(out,'game'),{recursive:true});
+cpSync(shots,join(out,'screenshots'),{recursive:true});
+const caps:DossierCaps={text_max_bytes:163840,screenshots:{max:4,max_bytes:262144},game_max_files:993,game_max_bytes:50331648,game_path_max_bytes:1000};
+writeFileSync(join(out,'dossier.json'),buildDossier(out,caps));
+console.log('BotArena dossier generated.');

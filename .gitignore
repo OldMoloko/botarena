@@ -1,0 +1,9 @@
+makefun-kit.tar.gz
+RULES.txt
+competition.yaml
+out/
+tests/verified-replay.json
+__pycache__/
+*.log
+.env
+*.key
